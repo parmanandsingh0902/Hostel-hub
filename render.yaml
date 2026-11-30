@@ -5,8 +5,7 @@ services:
   - type: web
     name: hostelhub-backend
     runtime: docker
-    dockerfilePath: ./Backend/Dockerfile
-    dockerContext: ./Backend          # <-- fixes the "src not found" build error
+    dockerContext: ./Backend   # build context = Backend/ dir; Dockerfile found here automatically
     branch: main
     envVars:
       - key: SPRING_PROFILES_ACTIVE
