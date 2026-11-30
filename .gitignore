@@ -1,0 +1,87 @@
+# ==========================================
+# HostelHub Monorepo Root .gitignore
+# ==========================================
+
+# ------------------------------------------
+# Node / Frontend
+# ------------------------------------------
+node_modules/
+Frontend/node_modules/
+dist/
+Frontend/dist/
+.vite/
+Frontend/.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ------------------------------------------
+# Java / Maven / Backend
+# ------------------------------------------
+target/
+Backend/target/
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+.mvn/wrapper/maven-wrapper.jar
+
+# ------------------------------------------
+# Environment & Secret Configurations
+# ------------------------------------------
+.env
+.env.*
+!.env.example
+*.env
+application-local.properties
+application-secret.properties
+Backend/src/main/resources/application-local.properties
+Backend/src/main/resources/application-secret.properties
+local.properties
+secrets/
+*.pem
+*.key
+*.cert
+*.crt
+*.keystore
+*.p12
+
+# ------------------------------------------
+# IDE & Editor Files
+# ------------------------------------------
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.classpath
+.project
+.settings/
+.factorypath
+
+# ------------------------------------------
+# OS-Generated Files
+# ------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# ------------------------------------------
+# Logs & Temporary Files
+# ------------------------------------------
+*.log
+logs/
+Backend/logs/
+*.tmp
+*.temp
+*.swp
+*.swo
+*.tar.gz
+*.gz
+*~

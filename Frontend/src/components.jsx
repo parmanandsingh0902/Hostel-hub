@@ -6,12 +6,32 @@ import { STATUSES, label } from './api'
 export function Navbar() {
   const { user, logout } = useAuth()
   const initials = user?.name?.split(' ').map((w) => w[0]).slice(0, 2).join('').toUpperCase()
+  const roleLabel = {
+    ADMIN: 'Admin',
+    WARDEN: 'Warden',
+    STUDENT: 'Student'
+  }[user?.role] || user?.role || ''
+
+  const homePath = user?.role === 'STUDENT' ? '/student' : '/admin'
+
   return (
     <header className="nav">
-      <Link to="/" className="brand"><span className="door" aria-hidden="true" />HostelHub</Link>
+      <div className="row" style={{ gap: '24px' }}>
+        <Link to="/" className="brand"><span className="door" aria-hidden="true" />HostelHub</Link>
+        {user && (
+          <nav className="nav-links" style={{ display: 'flex', gap: '16px', alignItems: 'center' }}>
+            <Link to={homePath} style={{ color: '#fff', textDecoration: 'none', fontWeight: 600, fontSize: '14px' }}>Complaints</Link>
+            <Link to="/groups" style={{ color: '#fff', textDecoration: 'none', fontWeight: 600, fontSize: '14px' }}>Groups</Link>
+            <Link to="/announcements" style={{ color: '#fff', textDecoration: 'none', fontWeight: 600, fontSize: '14px' }}>Announcements</Link>
+            <Link to="/chat" style={{ color: '#fff', textDecoration: 'none', fontWeight: 600, fontSize: '14px' }}>Messages</Link>
+          </nav>
+        )}
+      </div>
       {user && (
         <div className="nav-right">
-          <span className="chip"><i>{initials}</i>{user.name}<small>{user.role === 'ADMIN' ? 'Warden' : 'Student'}</small></span>
+          <Link to="/profile" style={{ textDecoration: 'none', color: 'inherit' }} title="View Profile">
+            <span className="chip" style={{ cursor: 'pointer' }}><i>{initials}</i>{user.name}<small>{roleLabel}</small></span>
+          </Link>
           <button className="btn ghost sm" onClick={logout}>Log out</button>
         </div>
       )}
@@ -19,10 +39,13 @@ export function Navbar() {
   )
 }
 
-export function ProtectedRoute({ role, children }) {
+export function ProtectedRoute({ role, roles, children }) {
   const { user } = useAuth()
   if (!user) return <Navigate to="/login" replace />
-  if (role && user.role !== role) return <Navigate to="/" replace />
+  const allowed = roles || (role ? [role] : null)
+  if (allowed && !allowed.includes(user.role)) {
+    return <Navigate to={user.role === 'STUDENT' ? '/student' : '/admin'} replace />
+  }
   return children
 }
 
@@ -30,6 +53,22 @@ export function ProtectedRoute({ role, children }) {
 export const Plate = ({ room }) => <span className="plate">{room || '—'}</span>
 
 export const StatusBadge = ({ status }) => <span className={`badge ${status}`}><i />{label(status)}</span>
+
+export const PriorityBadge = ({ priority }) => {
+  const p = priority || 'NORMAL'
+  const colors = {
+    URGENT: { bg: '#FFD6D6', color: 'var(--bad)' },
+    HIGH: { bg: '#FFF1D6', color: 'var(--warn)' },
+    NORMAL: { bg: '#E4E8FF', color: 'var(--blue-d)' },
+    LOW: { bg: '#EAEBFA', color: 'var(--mut)' }
+  }[p] || { bg: '#E4E8FF', color: 'var(--blue-d)' }
+
+  return (
+    <span className="badge" style={{ background: colors.bg, color: colors.color }}>
+      <i />{p}
+    </span>
+  )
+}
 
 // Pending -> Assigned -> In Progress -> Resolved -> Closed
 export function Tracker({ status }) {

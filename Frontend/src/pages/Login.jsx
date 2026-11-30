@@ -15,7 +15,7 @@ export default function Login() {
     setErr(''); setBusy(true)
     try {
       const u = await login(f.email, f.password)
-      nav(u.role === 'ADMIN' ? '/admin' : '/student')
+      nav(u.role === 'STUDENT' ? '/student' : '/admin')
     } catch (ex) { setErr(ex.message); setBusy(false) }
   }
   return (
